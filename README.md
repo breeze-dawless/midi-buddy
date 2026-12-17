@@ -8,6 +8,20 @@ Turns joysticks, gamepads and other USB controllers into a MIDI controller.
 - Runs in Chrome/Edge (`web/MIDI-Buddy.html`) or as a desktop app for Windows and Mac that also works with DAWs.
 - Optional: an Adafruit Feather RP2040 USB Host plays the presets standalone, e.g. straight into a Synthstrom Deluge.
 
+## Download: which version should I use?
+
+Grab **MIDI-Buddy-Windows.zip** or **MIDI-Buddy-Mac.zip** from the [Releases](../../releases) page. Each ZIP contains two versions of MIDI-Buddy (plus the manual in English and German):
+
+| | **HTML file** (`MIDI-Buddy.html`) | **App** (`MIDI-Buddy.exe` / `MIDI-Buddy.app`) |
+|---|---|---|
+| **Best for** | Quick testing | Everyday use, live sets and DAWs |
+| **Setup** | None – just open it in Chrome or Edge | Unzip once and start it |
+| **Runs in the background** | No – the browser slows it down when the window is minimized or covered | Yes – keeps reading your controller even when minimized or while your DAW is in front |
+| **Works with DAWs** | Only while the browser window stays visible | Yes, via a virtual MIDI port (IAC Driver on Mac, loopMIDI or Windows MIDI Services loopback on Windows) |
+| **MIDI permission** | Browser asks for MIDI access | Allowed automatically |
+
+**In short:** use the **HTML file** to try MIDI-Buddy and plan your presets in a minute, and the **app** when you want it running in the background and connected to your DAW. Both have the same features, and you can move presets between them with *Presets ▾ → Export all / Import*.
+
 ## Repository
 
 | Folder | Content |
