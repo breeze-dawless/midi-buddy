@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIDI-Buddy – Manual</title>
+<style>
+  :root { --ink: #1d1d1f; --muted: #5a5a62; --line: #d9d9de; --accent: #6688bb; --soft: #eef2f8; --warn: #fff4de; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); background: #fff; font: 16px/1.6 system-ui, "Segoe UI", -apple-system, sans-serif; }
+  header { background: #8c8c8c; color: #fff; padding: 28px 24px; }
+  header h1 { margin: 0 0 4px; font-size: 32px; line-height: 1.1; }
+  header p { margin: 0; opacity: .9; }
+  main { max-width: 880px; margin: 0 auto; padding: 8px 20px 60px; }
+  nav { background: var(--soft); border-radius: 10px; padding: 12px 18px; margin: 20px 0; }
+  nav ol { margin: 6px 0 0; padding-left: 22px; columns: 2; }
+  nav a { color: var(--ink); }
+  h2 { margin: 44px 0 10px; font-size: 24px; border-bottom: 2px solid var(--accent); padding-bottom: 4px; }
+  h3 { margin: 26px 0 6px; font-size: 18px; }
+  p, li { max-width: 72ch; }
+  code, kbd { font-family: ui-monospace, Consolas, monospace; font-size: 14px; background: #f1f1f4; border-radius: 4px; padding: 1px 5px; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 15px; }
+  th, td { border: 1px solid var(--line); padding: 6px 9px; text-align: left; vertical-align: top; }
+  th { background: var(--soft); }
+  .box { background: var(--warn); border-left: 4px solid #d9a23c; padding: 10px 14px; margin: 14px 0; border-radius: 0 8px 8px 0; }
+  .tip { background: var(--soft); border-left: 4px solid var(--accent); padding: 10px 14px; margin: 14px 0; border-radius: 0 8px 8px 0; }
+  .steps li { margin-bottom: 6px; }
+  @media (max-width: 640px) { nav ol { columns: 1; } header h1 { font-size: 26px; } }
+  @page { size: A4; margin: 18mm 16mm; }
+  @media print { body { font-size: 11pt; } header { background: none; color: var(--ink); padding: 0 0 8px; border-bottom: 2px solid var(--accent); } main { padding: 0; max-width: none; } h2 { break-after: avoid; } h3 { break-after: avoid; } table, tr, .box, .tip { break-inside: avoid; } a { color: var(--ink); text-decoration: none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>MIDI-Buddy</h1>
+  <p>Manual · Version 1.0 · December 17, 2026</p>
+</header>
+<main>
+
+<p>MIDI-Buddy turns joysticks, gamepads and other USB controllers into a MIDI controller. Every axis, button and hat direction becomes a block that you can freely assign to CCs, notes, pitchbend and more. You store your settings in 128 presets.</p>
+
+<nav>
+  <strong>Contents</strong>
+  <ol>
+    <li><a href="#versions">Which version for what</a></li>
+    <li><a href="#install">Installation</a></li>
+    <li><a href="#daw">Connecting to your DAW</a></li>
+    <li><a href="#start">Getting started</a></li>
+    <li><a href="#blocks">Blocks</a></li>
+    <li><a href="#targets">Targets of an axis</a></li>
+    <li><a href="#buttons">Button functions</a></li>
+    <li><a href="#layers">Layers</a></li>
+    <li><a href="#devices">Devices and CC names</a></li>
+    <li><a href="#presets">Presets</a></li>
+    <li><a href="#settings">Settings and interface</a></li>
+    <li><a href="#feather">Feather functions</a></li>
+    <li><a href="#trouble">Troubleshooting</a></li>
+    <li><a href="#credits">Credits and licenses</a></li>
+  </ol>
+</nav>
+
+<h2 id="versions">1. Which version for what</h2>
+<table>
+  <tr><th>Version</th><th>Good for</th><th>Limitation</th></tr>
+  <tr><td><b>HTML file</b> (<code>MIDI-Buddy.html</code>)</td><td>Quick testing: open the file in Chrome or Edge, done. Nothing to install.</td><td>The browser slows the page down when its window is covered or minimized. Movements then arrive late or not at all.</td></tr>
+  <tr><td><b>App</b> for Windows and Mac</td><td>Everyday use and DAWs: keeps running at full speed in the background, even when minimized. MIDI is allowed without asking.</td><td>Needs to be unzipped once. Not signed, so you get a warning on first launch (see below).</td></tr>
+</table>
+<p>Both versions are the same MIDI-Buddy with the same features. To move presets between them, use <b>Presets ▾ → Export all / Import</b>.</p>
+
+<h2 id="install">2. Installation</h2>
+<h3>Windows</h3>
+<p>After unzipping, the folder looks like this:</p>
+<table>
+  <tr><th>File</th><th>What it is</th></tr>
+  <tr><td><code>MIDI-Buddy.exe</code></td><td>Starts MIDI-Buddy. <b>This is the only file you need to click.</b></td></tr>
+  <tr><td><code>MIDI-Buddy.html</code></td><td>The browser version for quick testing.</td></tr>
+  <tr><td><code>README_EN.txt</code>, <code>Manual_EN.pdf</code></td><td>This manual. <code>README_DE.txt</code> and <code>Handbuch_DE.pdf</code> are the German version.</td></tr>
+  <tr><td><code>Programmdateien</code></td><td>Everything the app needs in the background (“program files”). No need to look inside.</td></tr>
+</table>
+<ol class="steps">
+  <li>Unzip the ZIP (right-click → <i>Extract All</i>) and put the whole <code>MIDI-Buddy Windows</code> folder in a permanent place, e.g. your Documents.</li>
+  <li>Start <code>MIDI-Buddy.exe</code>. For quick access: right-click → <i>Show more options</i> → <i>Send to</i> → <i>Desktop (create shortcut)</i>.</li>
+  <li>On first launch Windows may show “Windows protected your PC”. Click <b>More info</b> and then <b>Run anyway</b>. The message appears because the app has no purchased code signature.</li>
+</ol>
+<div class="tip">The <code>Programmdateien</code> folder contains many more files (<code>.dll</code>, <code>.pak</code>, <code>.dat</code>, <code>.bin</code>, the folders <code>locales</code> and <code>resources</code>). They are the built-in Chromium browser that MIDI-Buddy runs on. Do not delete or move any of them, and always copy the folder together with <code>MIDI-Buddy.exe</code>. Should the launcher ever fail, you can also start MIDI-Buddy directly with <code>Programmdateien\MIDI-Buddy.exe</code>.</div>
+<h3>Mac</h3>
+<p>The folder contains <code>MIDI-Buddy.app</code>, <code>MIDI-Buddy.html</code> and the manual in German and English. The app runs on Macs with Apple silicon and on older Macs with an Intel processor.</p>
+<ol class="steps">
+  <li>Double-click the ZIP to unzip it and drag <code>MIDI-Buddy.app</code> into your <i>Applications</i> folder.</li>
+  <li>On first launch: right-click the app → <b>Open</b> → click <b>Open</b> again in the dialog. On newer macOS versions, after the first attempt open <i>System Settings → Privacy &amp; Security</i> instead and choose <b>Open Anyway</b> for the app.</li>
+  <li>If macOS says the app is “damaged”, enter this once in Terminal:<br><code>xattr -cr /Applications/MIDI-Buddy.app</code></li>
+</ol>
+<div class="box">The Mac version was built on a Linux machine and only ad-hoc signed. It has not been tested on a real Mac yet. Feedback is welcome.</div>
+
+<h2 id="daw">3. Connecting to your DAW</h2>
+<p>For your DAW to receive the messages you need a <b>virtual MIDI port</b>: MIDI-Buddy sends into it, and the DAW reads from it.</p>
+<h3>Mac: IAC Driver (built in)</h3>
+<ol class="steps">
+  <li>Open <i>Audio MIDI Setup</i> (Applications → Utilities).</li>
+  <li>Choose <i>Window → Show MIDI Studio</i> and double-click <b>IAC Driver</b>.</li>
+  <li>Tick <b>Device is online</b>. A port appears, usually “IAC Driver Bus 1”.</li>
+</ol>
+<h3>Windows 11: built-in loopback ports</h3>
+<p>With the new Windows MIDI Services, Windows 11 brings its own loopback ports. You create them in the <i>MIDI and Musician Settings</i> app; on first launch it offers a set of standard loopbacks. If the app is not available on your PC yet, use loopMIDI.</p>
+<h3>Windows: loopMIDI (free)</h3>
+<ol class="steps">
+  <li>Download and install loopMIDI by Tobias Erichsen (tobias-erichsen.de).</li>
+  <li>Type a name at the bottom right, e.g. <code>Controller</code>, then click <b>+</b>.</li>
+  <li>loopMIDI must be running while you use the port. Best keep it in autostart.</li>
+</ol>
+<h3>Then in MIDI-Buddy and in your DAW</h3>
+<ol class="steps">
+  <li>In MIDI-Buddy click <b>Enable MIDI</b>, choose the virtual port as output and switch to <b>Send: on</b>.</li>
+  <li>In your DAW enable the same port as MIDI input and assign parameters via MIDI learn.</li>
+  <li>Do <i>not</i> also use the port as an output in the DAW, otherwise data loops around.</li>
+</ol>
+<div class="tip">During MIDI learn in your DAW, better move one axis on its own. If an axis sends to several targets, the DAW may learn the wrong CC. Fix: switch to “Send: off” briefly and click <b>Learn</b> on the target in the block (see section 6).</div>
+
+<h2 id="start">4. Getting started</h2>
+<ol class="steps">
+  <li>Plug in your controller via USB and <b>press a button</b>. Browsers and the app only see a controller after the first button press.</li>
+  <li>The top bar then shows “… connected”, and a block with a default mapping appears for every axis, button and hat direction: axes from CC 20, buttons from note 36, hat from note 60.</li>
+  <li>Click <b>Enable MIDI</b> and choose the output.</li>
+  <li>Click <b>Send: off</b> until it shows <b>Send: on</b>. Only then does MIDI go out. While it is “off”, the button flashes orange when you press a controller button.</li>
+  <li>Move an axis: the bars in the block move, and <b>Log ▾</b> shows every message sent.</li>
+</ol>
+<p>Everything is saved automatically. Several controllers at once are possible; each gets its own area.</p>
+
+<h2 id="blocks">5. Blocks</h2>
+<ul>
+  <li><b>Tiles:</b> every axis, button and hat direction is a tile, sorted into the groups Axes, Hat and Buttons. A click opens its settings, ▴ collapses them again.</li>
+  <li><b>Order:</b> drag the ⠿ handle.</li>
+  <li><b>On/off:</b> the checkbox in the tile mutes the block.</li>
+  <li><b>Hide:</b> removes an unused block (e.g. empty axes that Windows reports for some joysticks). <b>+ Block</b> followed by moving the axis or pressing the button brings it back or creates an additional one.</li>
+  <li><b>As axis / as button:</b> an axis can work like a button (triggers at a threshold), and an analog button such as a gamepad trigger can work as an axis.</li>
+  <li><b>Hat:</b> usually detected automatically. In the controller header, “Hat: …” lets you set which axis is the hat.</li>
+  <li><b>Dead zone, curve, calibrate, invert:</b> per axis in its settings. Calibrating measures the real travel of your controller so that 0 and 127 are reached reliably.</li>
+  <li><b>Noise filter:</b> cheap joysticks jitter by one step at rest. MIDI-Buddy follows movements in one direction immediately, but a change of direction only after about 0.6 % of the travel. That keeps a resting axis quiet.</li>
+</ul>
+
+<h2 id="targets">6. Targets of an axis</h2>
+<p>Every axis controls up to <b>4 targets</b> at once, each with its own channel, range and response.</p>
+<table>
+  <tr><th>Type</th><th>What is sent</th></tr>
+  <tr><td>CC</td><td>Control change 0–127, continuous.</td></tr>
+  <tr><td>CC toggle</td><td>A fixed “on” value while the axis is inside the chosen range; optionally an “off” value when it leaves.</td></tr>
+  <tr><td>Pitchbend</td><td>Pitchbend at full resolution (14 bit).</td></tr>
+  <tr><td>Aftertouch</td><td>Channel aftertouch.</td></tr>
+  <tr><td>Program change</td><td>Program number depending on the axis position.</td></tr>
+  <tr><td>Note</td><td>The axis picks a note within the range and plays it briefly.</td></tr>
+  <tr><td>Note toggle</td><td>A note sounds while the axis is inside the chosen range.</td></tr>
+</table>
+<ul>
+  <li><b>Axis range from/to:</b> in percent; −100 % = fully left/forward, 0 % = center, +100 % = fully right/back. This lets you split an axis, e.g. left half = filter, right half = reverb.</li>
+  <li><b>Min/Max:</b> value range at the target. ⇄ swaps both and so reverses the direction.</li>
+  <li><b>Choose parameter (▾ next to the number):</b> lists the parameters of the device on this channel (section 9). Choosing one sets the CC number.</li>
+  <li><b>Learn:</b> sends this one CC repeatedly so that a synth or DAW reliably picks it up via MIDI learn. Switch to “Send: off” first. In Settings you can set a countdown (3 or 5 seconds).</li>
+  <li><b>✎ Draw:</b> draw the response freely: set points, freehand, templates, snapping, mirror and flip. Shapes: straight, smooth or steps. “back to from/to” deletes the drawing.</li>
+</ul>
+
+<h2 id="buttons">7. Button functions</h2>
+<table>
+  <tr><th>Function</th><th>Effect</th></tr>
+  <tr><td>Note (hold)</td><td>Note on when pressed, off when released.</td></tr>
+  <tr><td>Note (toggle)</td><td>First press on, second press off.</td></tr>
+  <tr><td>Note (short)</td><td>Short note pulse, no matter how long you press.</td></tr>
+  <tr><td>CC (hold)</td><td>One value when pressed, another when released.</td></tr>
+  <tr><td>CC (toggle)</td><td>Switches between two values on every press.</td></tr>
+  <tr><td>CC (step through values)</td><td>Every press sends the next value of a list.</td></tr>
+  <tr><td>Program change</td><td>Sends a program number.</td></tr>
+  <tr><td>Invert axis (toggle / hold)</td><td>Reverses the direction of the selected axes.</td></tr>
+  <tr><td>Switch axes (hold / toggle)</td><td>The selected axes send another layer with its own targets (section 8).</td></tr>
+  <tr><td>Mute axis (toggle / hold)</td><td>The selected axes send nothing.</td></tr>
+  <tr><td>Axis only while held</td><td>The selected axes only send while the button is held (“clutch”).</td></tr>
+  <tr><td>Select preset</td><td>Switches to preset 1–128.</td></tr>
+  <tr><td>Send all values</td><td>Sends the current values of all axes once, e.g. after changing songs.</td></tr>
+</table>
+<p>An axis can also work as a button and trigger any of these functions, e.g. a small stick as an on/off switch.</p>
+<h3>Several targets per button</h3>
+<p>Every button and every hat direction can trigger up to <b>4 targets</b> at once. <b>Target 1</b> can be any of the functions above. <b>+ Add target</b> adds up to three <b>MIDI targets</b>: Note (hold, toggle, short), CC (hold, toggle, steps) or Program change, each with its own channel, number and values. ✕ removes a target, <b>Learn</b> sends only that one target for MIDI learn. The tile shows “+1 target” etc. when more targets are set up.</p>
+<div class="tip"><b>Example: switching breaks with the coolie hat.</b> Two breaks play on the Deluge at the same time, their volumes are MIDI-learned to CC 102 and CC 103. Hat <b>Up</b>: target 1 = CC (hold) 102, pressed 127, “release” unchecked; + Add target = CC (hold) 103, pressed 0, “release” unchecked. Hat <b>Down</b> the other way round. Pushing up makes break A loud and break B quiet, pushing down does the opposite. With four breaks, each direction gets four targets: its own break at 127, the other three at 0.</div>
+
+<h2 id="layers">8. Layers</h2>
+<p>Besides the <b>base layer</b>, every axis has up to 8 more layers with completely separate targets. A button set to “Switch axes” selects the layer while it is held (or switched on). Example: axis 1 normally sends CC 20, but CC 21 while button 1 is held. The top bar shows “Base layer” or “Layer n” for what is currently active. If a layer has no targets of its own, those of the base layer apply.</p>
+
+<h2 id="devices">9. Devices and CC names</h2>
+<p>MIDI-Buddy knows the CC mappings of more than 450 devices from many manufacturers (e.g. Elektron, Korg, Arturia, Novation, Moog, Roland, Synthstrom). Every CC then shows what it does on the device.</p>
+<ol class="steps">
+  <li><b>Settings ▾ → Device (all channels):</b> first choose the manufacturer, then the device. Or type into the <i>Search …</i> field, e.g. “Digitakt”, and pick from the suggestions.</li>
+  <li><b>Device per channel ▾:</b> set a different device for individual MIDI channels, e.g. channel 1 = Deluge, channel 2 = Digitakt II. “same as all channels” uses the setting from step 1.</li>
+  <li>The targets then show the parameter name next to the number, and ▾ lets you pick the parameter straight from the list.</li>
+</ol>
+<p>“Built-in lists” contains the Deluge MIDI Follow mapping and General MIDI. On some devices (e.g. Elektron) the meaning of a CC depends on the selected machine; this is marked “(machine-dependent)”.</p>
+<div class="box">The lists come from the open midi.guide collection. No guarantee: the mapping may differ depending on device firmware.</div>
+
+<h2 id="presets">10. Presets</h2>
+<ul>
+  <li><b>128 presets</b> shared by all controllers. Switch with the selector at the top or ◀ ▶. Slots never used show “(empty)”.</li>
+  <li><b>Presets ▾:</b> rename, copy to another slot, reset.</li>
+  <li><b>Export all / Export this one / Import:</b> saves presets to a file or loads them, also from older versions. Best export regularly.</li>
+  <li>A preset can also be selected by a button (“Select preset”).</li>
+</ul>
+
+<h2 id="settings">11. Settings and interface</h2>
+<p>The <b>Settings ▾</b> button sits at the top right in the title bar. It also contains <b>Colors &amp; style …</b>.</p>
+<table>
+  <tr><th>Element</th><th>Effect</th></tr>
+  <tr><td>Language</td><td>German or English. MIDI-Buddy starts in English; your choice here is remembered. Switching reloads the page briefly; all settings are kept, but a Feather connection has to be made again afterwards.</td></tr>
+  <tr><td>Learn after</td><td>Countdown for the Learn function: immediately, 3 or 5 seconds.</td></tr>
+  <tr><td>Hide switched-off blocks</td><td>Hides muted blocks.</td></tr>
+  <tr><td>All to channel … Apply</td><td>Sets all targets of the preset to one channel.</td></tr>
+  <tr><td>Feather functions</td><td>Shows the section for the Feather chip. Only needed if you use a Feather chip (section 12).</td></tr>
+  <tr><td>Reset everything</td><td>Deletes all presets and settings. Export first!</td></tr>
+  <tr><td>Colors &amp; style …</td><td>Opens a separate window: Amiga look with freely adjustable colors, ready-made palettes (colorful and plain) and an optional system font.</td></tr>
+  <tr><td>Send all values <i>(bar)</i></td><td>Sends the current axis values once.</td></tr>
+  <tr><td>Panic <i>(bar)</i></td><td>Switches off all notes on all 16 channels (also note by note, for devices that ignore “All Notes Off”) and resets the sustain pedal.</td></tr>
+  <tr><td>Log ▾ <i>(bar)</i></td><td>Shows every MIDI message sent, with CC names.</td></tr>
+</table>
+
+<h2 id="feather">12. Feather functions</h2>
+<p>MIDI-Buddy can also work without any computer: a small chip (<b>Adafruit Feather RP2040 USB Host</b>) with its own firmware sits between controller and synthesizer, e.g. plugged straight into a Deluge. MIDI-Buddy transfers the presets to the chip, which then plays them on its own: with all blocks, layers, several targets per button and 128 presets that can be switched by button or program change.</p>
+<p>The Feather functions are <b>free</b> if you set up the chip yourself. Firmware and instructions are in the MIDI-Buddy GitHub repository (folder <code>firmware</code>). If you would rather get a ready-made chip or some help, send me a message on Instagram: <b>@schrecklichschoen</b>.</p>
+<h3>What you need</h3>
+<ul>
+  <li>Adafruit Feather RP2040 with USB Type A Host (Adafruit 5723)</li>
+  <li>a USB-C cable to your computer or synthesizer</li>
+  <li>the Arduino IDE (free)</li>
+</ul>
+<h3>Installing the firmware</h3>
+<ol class="steps">
+  <li>In the Arduino IDE, add this under <i>File → Preferences → Additional boards manager URLs</i>:<br><code>https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json</code></li>
+  <li>In the <i>Boards Manager</i> install “Raspberry Pi Pico/RP2040/RP2350” (by Earle F. Philhower, III); in the <i>Library Manager</i> install <b>Pico PIO USB</b> and <b>MIDI Library</b> (Forty Seven Effects).</li>
+  <li>Copy the <code>firmware/JoystickMIDI</code> folder from the repository to your computer and open <code>JoystickMIDI.ino</code>. Folder and file must have the same name.</li>
+  <li>Choose the board <b>Adafruit Feather RP2040 USB Host</b> and set under <i>Tools</i>: CPU Speed <b>120 MHz</b>, USB Stack <b>Adafruit TinyUSB</b>, Flash Size <b>8MB (Sketch: 7MB, FS: 1MB)</b>.</li>
+  <li>Connect the Feather via USB and upload. If the IDE finds no port: hold BOOT, briefly press RESET, release BOOT and upload again.</li>
+</ol>
+<h3>Transferring presets</h3>
+<ol class="steps">
+  <li>In MIDI-Buddy tick <b>Feather functions</b> under <b>Settings ▾</b>; <b>Feather ▾</b> appears at the top.</li>
+  <li>Connect the Feather to the computer via USB-C and the controller to the Feather's USB-A socket. Close other programs that use “Joystick MIDI”.</li>
+  <li>Click <b>Connect to Feather</b> and allow MIDI/SysEx access. Firmware version, used slots and the detected controller appear.</li>
+  <li>Under <b>Controller</b>, choose whose blocks are transferred, then click <b>Transfer all presets</b> or <b>This preset only</b>.</li>
+  <li>Unplug the Feather from the computer and plug it straight into your synthesizer, e.g. the Deluge's USB port. Done.</li>
+</ol>
+<ul>
+  <li><b>Start preset, Program change selects preset, channel:</b> saved on the Feather immediately. Program change 0–127 selects preset 1–128.</li>
+  <li><b>Preset on the Feather:</b> switches the Feather immediately.</li>
+  <li><b>Show joystick on the Feather live:</b> the bars move even though the controller is plugged into the Feather.</li>
+  <li><b>What the Feather sends, and diagnosis:</b> monitor of all messages from the Feather; <b>Record diagnosis</b> and <b>Export diagnosis</b> create a text file for troubleshooting.</li>
+  <li>After a preset change the LED blinks the number: long blinks = tens, short ones = units.</li>
+  <li>Several targets per button need <b>firmware 5</b>. With firmware 4, buttons only play target 1; MIDI-Buddy points this out when transferring.</li>
+</ul>
+
+<h2 id="trouble">13. Troubleshooting</h2>
+<table>
+  <tr><th>Problem</th><th>Solution</th></tr>
+  <tr><td>“No controller detected”</td><td>Press a button on the controller.</td></tr>
+  <tr><td>Bars move, but nothing arrives</td><td>“Send: on”? Correct output chosen? Does the target's channel match the device?</td></tr>
+  <tr><td>HTML version reacts with a delay</td><td>The browser window is covered or minimized. Use the app.</td></tr>
+  <tr><td>Stuck note</td><td>Press <b>Panic</b>.</td></tr>
+  <tr><td>DAW does not see the port</td><td>IAC Driver “online” or loopMIDI running? Restart the DAW after creating the port.</td></tr>
+  <tr><td>Axis does not reach 0 or 127</td><td>Calibrate the axis.</td></tr>
+  <tr><td>Windows reports more axes than the joystick has</td><td>Normal. Hide the empty blocks.</td></tr>
+</table>
+
+<h2 id="credits">14. Credits and licenses</h2>
+<p><b>MIDI-Buddy itself is licensed under the GNU General Public License 3.0 (GPL-3.0).</b> You may use, share and modify it freely; modified versions must again be licensed under the GPL-3.0.</p>
+<p>MIDI-Buddy stands on the shoulders of many people who share their work freely. A big thank you to all developers and contributors of the following projects.</p>
+
+<h3>In MIDI-Buddy itself</h3>
+<table>
+  <tr><th>Project</th><th>Used for</th><th>By</th><th>License</th></tr>
+  <tr><td>midi.guide (github.com/pencilresearch/midi)</td><td>CC lists of more than 450 devices</td><td>Pencil Research and the community that compiles the lists</td><td>CC BY-SA 4.0</td></tr>
+  <tr><td>Amiga Fonts: TopazPlus a1200 (github.com/rewtnull/amigafonts)</td><td>Amiga-style font</td><td>dMG/t!s^dS! (Trueschool and Divine Stylers); original Topaz © Amiga Inc.</td><td>GPL with font exception</td></tr>
+  <tr><td>Synthstrom Deluge Community Firmware</td><td>Basis for the “Deluge MIDI Follow” list</td><td>Synthstrom Audible and the Deluge community</td><td>GPL-3.0</td></tr>
+</table>
+<p>The Amiga look is a tribute to the Workbench interface of Commodore-Amiga.</p>
+
+<h3>In the app for Windows and Mac</h3>
+<table>
+  <tr><th>Project</th><th>Used for</th><th>By</th><th>License</th></tr>
+  <tr><td>Electron</td><td>App framework around the MIDI-Buddy page</td><td>Electron contributors, OpenJS Foundation, GitHub Inc.</td><td>MIT</td></tr>
+  <tr><td>Chromium</td><td>built-in browser with Web MIDI and gamepad input</td><td>The Chromium Authors (Google and community)</td><td>BSD-3-Clause and others</td></tr>
+  <tr><td>Node.js</td><td>runtime for starting the app</td><td>Node.js contributors, OpenJS Foundation</td><td>MIT</td></tr>
+  <tr><td>V8</td><td>JavaScript engine</td><td>The V8 Project Authors</td><td>BSD-3-Clause</td></tr>
+  <tr><td>FFmpeg</td><td>audio and video (<code>ffmpeg.dll</code>)</td><td>FFmpeg developers</td><td>LGPL 2.1 or later</td></tr>
+  <tr><td>ICU</td><td>language and character data (<code>icudtl.dat</code>)</td><td>Unicode, Inc. and ICU contributors</td><td>Unicode License</td></tr>
+  <tr><td>SwiftShader</td><td>graphics without a graphics card (<code>vk_swiftshader.dll</code>)</td><td>The SwiftShader Authors (Google)</td><td>Apache 2.0</td></tr>
+  <tr><td>Vulkan Loader</td><td><code>vulkan-1.dll</code></td><td>The Khronos Group, LunarG, Valve and contributors</td><td>Apache 2.0</td></tr>
+  <tr><td>DirectX Shader Compiler</td><td><code>dxcompiler.dll</code></td><td>Microsoft and LLVM contributors</td><td>University of Illinois/NCSA</td></tr>
+</table>
+<p>Chromium includes about 780 more free libraries. Their names, authors and full license texts are in the file <code>LICENSES.chromium.html</code> in the program folder, and Electron's license is in <code>LICENSE</code>. <code>d3dcompiler_47.dll</code> and <code>dxil.dll</code> are not open source but Windows libraries that Microsoft allows to be redistributed.</p>
+
+<h3>In the Feather firmware</h3>
+<table>
+  <tr><th>Project</th><th>Used for</th><th>By</th><th>License</th></tr>
+  <tr><td>Arduino-Pico</td><td>Arduino for the RP2040 chip</td><td>Earle F. Philhower, III and contributors</td><td>LGPL 2.1</td></tr>
+  <tr><td>Raspberry Pi Pico SDK</td><td>foundation for the RP2040</td><td>Raspberry Pi Ltd</td><td>BSD-3-Clause</td></tr>
+  <tr><td>LittleFS</td><td>storing presets on the chip</td><td>ARM Limited</td><td>BSD-3-Clause</td></tr>
+  <tr><td>TinyUSB and Adafruit TinyUSB Library</td><td>USB MIDI and USB host for the joystick</td><td>Ha Thach (tinyusb.org) for Adafruit Industries and contributors</td><td>MIT</td></tr>
+  <tr><td>Pico-PIO-USB</td><td>second USB port via the RP2040's PIO</td><td>sekigon-gonnoc</td><td>MIT</td></tr>
+  <tr><td>Arduino MIDI Library</td><td>sending and receiving MIDI and SysEx</td><td>Francois Best (Forty Seven Effects), lathoub and contributors</td><td>MIT</td></tr>
+  <tr><td>Arduino</td><td>development environment and core functions</td><td>The Arduino team</td><td>LGPL 2.1 (core API), GPL (IDE)</td></tr>
+</table>
+
+<h3>Build tools</h3>
+<p>Not included in MIDI-Buddy, but used to build it: @electron/packager (Electron contributors, BSD-2-Clause), apple-codesign/rcodesign for signing the Mac app (Gregory Szorc, MPL 2.0), Pandoc for the README (John MacFarlane, GPL), and MinGW-w64 and GCC for the small Windows launcher.</p>
+
+<h3>Trademarks</h3>
+<p>All trademarks and device names mentioned belong to their owners. MIDI-Buddy is not a product of these manufacturers and is not affiliated with them. The device lists come without guarantee.</p>
+
+</main>
+</body>
+</html>

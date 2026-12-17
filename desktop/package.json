@@ -1,0 +1,15 @@
+{
+  "name": "midi-buddy",
+  "productName": "MIDI-Buddy",
+  "version": "1.0.0",
+  "description": "Joysticks and game controllers as MIDI controllers",
+  "main": "main.js",
+  "license": "GPL-3.0-only",
+  "private": true,
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "@electron/universal": "^2.0.3",
+    "electron": "^44.13.1"
+  },
+  "author": "MIDI-Buddy"
+}
