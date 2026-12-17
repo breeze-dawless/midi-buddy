@@ -155,7 +155,7 @@
   <li><b>Achsenweg von/bis:</b> in Prozent; −100 % = ganz links/vorn, 0 % = Mitte, +100 % = ganz rechts/hinten. So teilst du eine Achse auf, z. B. linke Hälfte = Filter, rechte Hälfte = Hall.</li>
   <li><b>Min/Max:</b> Wertebereich am Ziel. ⇄ tauscht beide und dreht so die Richtung um.</li>
   <li><b>Parameter wählen (▾ neben der Nummer):</b> listet die Parameter des Geräts auf diesem Kanal (Abschnitt 9). Auswählen setzt die CC-Nummer.</li>
-  <li><b>Lernen:</b> sendet diesen einen CC wiederholt, damit Deluge oder DAW ihn per MIDI-Learn sicher erkennen. Vorher „Senden: aus“. Unter Einstellungen lässt sich ein Countdown (3 oder 5 Sekunden) einstellen.</li>
+  <li><b>Lernen:</b> sendet diesen einen CC wiederholt, damit Gerät oder DAW ihn per MIDI-Learn sicher erkennen. Vorher „Senden: aus“. Unter Einstellungen lässt sich ein Countdown (3 oder 5 Sekunden) einstellen.</li>
   <li><b>✎ Zeichnen:</b> Verlauf frei einzeichnen: Punkte setzen, freihand malen, Vorlagen, Raster, Spiegeln und Umdrehen. Verlaufsarten gerade, weich oder Stufen. „zurück zu von/bis“ löscht die Zeichnung.</li>
 </ul>
 
@@ -179,19 +179,19 @@
 <p>Auch eine Achse kann als Taste arbeiten und jede dieser Funktionen auslösen, z. B. ein kleiner Stick als An-Aus-Schalter.</p>
 <h3>Mehrere Ziele pro Taste</h3>
 <p>Jede Taste und jede Hat-Richtung kann bis zu <b>4 Ziele</b> gleichzeitig auslösen. <b>Ziel 1</b> kann jede der Funktionen oben sein. Mit <b>+ Weiteres Ziel</b> kommen bis zu drei <b>MIDI-Ziele</b> dazu: Note (halten, Schalter, kurz), CC (halten, Schalter, Stufen) oder Programmwechsel, jedes mit eigenem Kanal, eigener Nummer und eigenen Werten. ✕ entfernt ein Ziel, <b>Lernen</b> sendet nur dieses eine Ziel für MIDI-Learn. In der Kachel zeigt „+1 Ziel“ usw., dass weitere Ziele angelegt sind.</p>
-<div class="tip"><b>Beispiel: Breaks umschalten mit dem Coolie-Hat.</b> Zwei Breaks laufen an der Deluge gleichzeitig, ihre Lautstärken sind per MIDI-Learn auf CC 102 und CC 103 gelegt. Hat <b>Oben</b>: Ziel 1 = CC (halten) 102, gedrückt 127, Haken bei „los“ aus; + Weiteres Ziel = CC (halten) 103, gedrückt 0, „los“ aus. Hat <b>Unten</b> genau umgekehrt. Ein Druck nach oben macht Break A laut und Break B leise, nach unten umgekehrt. Mit vier Breaks bekommt jede Richtung vier Ziele: der eigene Break 127, die anderen drei 0.</div>
+<div class="tip"><b>Beispiel: Loops umschalten mit dem Hat.</b> Zwei Loops laufen gleichzeitig, z. B. in einem Sampler oder in der DAW, und ihre Lautstärken sind per MIDI-Learn auf CC 102 und CC 103 gelegt. Hat <b>Oben</b>: Ziel 1 = CC (halten) 102, gedrückt 127, Haken bei „los“ aus; + Weiteres Ziel = CC (halten) 103, gedrückt 0, „los“ aus. Hat <b>Unten</b> genau umgekehrt. Ein Druck nach oben macht Loop A laut und Loop B leise, nach unten umgekehrt. Mit vier Loops bekommt jede Richtung vier Ziele: der eigene Loop 127, die anderen drei 0.</div>
 
 <h2 id="ebenen">8. Ebenen</h2>
 <p>Neben der <b>Grundebene</b> hat jede Achse bis zu 8 weitere Ebenen mit komplett eigenen Zielen. Eine Taste mit „Achsen umschalten“ wählt die Ebene, solange sie gehalten (oder eingeschaltet) ist. Beispiel: Achse 1 sendet normal CC 20, mit gehaltener Taste 1 aber CC 21. Oben in der Leiste zeigt „Grundebene“ bzw. „Ebene n“, was gerade aktiv ist. Hat eine Ebene keine eigenen Ziele, gelten die der Grundebene.</p>
 
 <h2 id="geraete">9. Geräte und CC-Namen</h2>
-<p>MIDI-Buddy kennt die CC-Belegung von über 450 Geräten vieler Hersteller (z. B. Elektron, Korg, Arturia, Novation, Moog, Roland, Synthstrom). Dann steht bei jedem CC, was er am Gerät tut.</p>
+<p>MIDI-Buddy kennt die CC-Belegung von über 450 Geräten vieler Hersteller (z. B. Korg, Roland, Arturia, Novation, Moog, Elektron). Dann steht bei jedem CC, was er am Gerät tut.</p>
 <ol class="steps">
-  <li><b>Einstellungen ▾ → Gerät (alle Kanäle):</b> erst den Hersteller wählen, dann das Gerät. Oder ins Feld <i>Suchen …</i> tippen, z. B. „Digitakt“, und aus den Vorschlägen wählen.</li>
-  <li><b>Gerät je Kanal ▾:</b> für einzelne MIDI-Kanäle ein anderes Gerät festlegen, z. B. Kanal 1 = Deluge, Kanal 2 = Digitakt II. „wie alle Kanäle“ nimmt die Einstellung aus Schritt 1.</li>
+  <li><b>Einstellungen ▾ → Gerät (alle Kanäle):</b> erst den Hersteller wählen, dann das Gerät. Oder den Gerätenamen ins Feld <i>Suchen …</i> tippen und aus den Vorschlägen wählen.</li>
+  <li><b>Gerät je Kanal ▾:</b> für einzelne MIDI-Kanäle ein anderes Gerät festlegen, z. B. Kanal 1 = dein Synthesizer, Kanal 2 = deine Drum-Machine. „wie alle Kanäle“ nimmt die Einstellung aus Schritt 1.</li>
   <li>In den Zielen zeigt die Nummer dann den Parameter-Namen, und über ▾ wählst du den Parameter direkt aus der Liste.</li>
 </ol>
-<p>Unter „Eigene Listen“ stehen die Deluge-MIDI-Follow-Belegung und General MIDI. Bei manchen Geräten (z. B. Elektron) hängt die Bedeutung eines CCs von der gewählten Maschine ab; das steht dann als „(je nach Maschine)“ dabei.</p>
+<p>Unter „Eigene Listen“ stehen zusätzliche Listen, z. B. General MIDI. Bei manchen Geräten hängt die Bedeutung eines CCs von der gewählten Maschine ab; das steht dann als „(je nach Maschine)“ dabei.</p>
 <div class="box">Die Listen stammen aus der offenen Sammlung midi.guide. Angaben ohne Gewähr: Je nach Gerätefirmware kann die Belegung abweichen.</div>
 
 <h2 id="presets">10. Presets</h2>
@@ -219,7 +219,7 @@
 </table>
 
 <h2 id="feather">12. Feather-Funktionen</h2>
-<p>MIDI-Buddy kann auch ganz ohne Computer arbeiten: Ein kleiner Chip (<b>Adafruit Feather RP2040 USB Host</b>) mit eigener Firmware sitzt zwischen Controller und Synthesizer, z. B. direkt an der Deluge. MIDI-Buddy überträgt die Presets auf den Chip, danach spielt er sie selbstständig: mit allen Bausteinen, Ebenen, mehreren Zielen pro Taste und 128 Presets, die sich per Taste oder Programmwechsel umschalten lassen.</p>
+<p>MIDI-Buddy kann auch ganz ohne Computer arbeiten: Ein kleiner Chip (<b>Adafruit Feather RP2040 USB Host</b>) mit eigener Firmware sitzt zwischen Controller und Synthesizer, Groovebox oder anderem Gerät mit USB-Host-Anschluss. MIDI-Buddy überträgt die Presets auf den Chip, danach spielt er sie selbstständig: mit allen Bausteinen, Ebenen, mehreren Zielen pro Taste und 128 Presets, die sich per Taste oder Programmwechsel umschalten lassen.</p>
 <p>Die Feather-Funktion ist <b>kostenlos</b>, wenn du den Chip selbst einrichtest. Firmware und Anleitung liegen im GitHub-Repository von MIDI-Buddy (Ordner <code>firmware</code>). Wenn du lieber einen fertig eingerichteten Chip oder Hilfe möchtest, schreib mir auf Instagram: <b>@schrecklichschoen</b>.</p>
 <h3>Was du brauchst</h3>
 <ul>
@@ -241,7 +241,7 @@
   <li>Feather per USB-C an den Computer, den Controller an die USB-A-Buchse des Feathers. Andere Programme, die „Joystick MIDI“ benutzen, schließen.</li>
   <li><b>Mit Feather verbinden</b> und die MIDI/SysEx-Freigabe erlauben. Es erscheinen Firmware-Version, belegte Plätze und der erkannte Controller.</li>
   <li>Bei <b>Controller</b> wählen, wessen Bausteine übertragen werden, dann <b>Alle Presets übertragen</b> oder <b>Nur dieses Preset</b>.</li>
-  <li>Feather vom Computer trennen und direkt an den Synthesizer stecken, z. B. an den USB-Anschluss der Deluge. Fertig.</li>
+  <li>Feather vom Computer trennen und an den USB-Host-Anschluss deines Synthesizers stecken. Fertig.</li>
 </ol>
 <ul>
   <li><b>Start-Preset, Programmwechsel wählt Preset, Kanal:</b> werden sofort auf dem Feather gespeichert. Programmwechsel 0–127 wählt Preset 1–128.</li>

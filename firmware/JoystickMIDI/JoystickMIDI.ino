@@ -36,7 +36,7 @@
 #include <math.h>
 
 // ---------------------------------------------------------------------
-// 1 = Feather meldet sich NUR als MIDI-Geraet (empfohlen fuer die Deluge).
+// 1 = Feather meldet sich NUR als MIDI-Geraet (empfohlen fuer Synthesizer und Grooveboxen mit USB-Host).
 //     Neues Hochladen dann: BOOT-Taste halten, RESET druecken, BOOT loslassen,
 //     in der IDE den Port "UF2" waehlen.
 // 0 = MIDI + serielle Schnittstelle (bequemer beim Entwickeln).
@@ -1392,7 +1392,7 @@ void onProgramChange(byte channel, byte number) {
   if (number < NUM_PRESETS) pendingPreset = number;
 }
 
-// Klappt die Anmeldung nicht (z. B. weil die Deluge beim Einschalten noch startet),
+// Klappt die Anmeldung nicht (z. B. weil das angeschlossene Geraet beim Einschalten noch startet),
 // meldet sich der Feather erneut an: nach 4 s, dann 8 s, dann alle 16 s.
 uint32_t usbRetryAt = 0, usbRetryGap = 4000;
 void usbWatch() {
@@ -1423,7 +1423,7 @@ void setup() {
 
   // Erst abmelden und alles vorbereiten, dann anmelden: Waehrend des Starts
   // (Speicher, 128 Plaetze, Preset laden) koennte der Feather USB-Anfragen nicht
-  // rechtzeitig beantworten. Windows fragt mehrfach nach, die Deluge gibt auf.
+  // rechtzeitig beantworten. Windows fragt mehrfach nach, manche Geraete geben auf.
   TinyUSBDevice.detach();
 
   fsOk = LittleFS.begin();

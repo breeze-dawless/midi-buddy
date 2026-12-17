@@ -154,7 +154,7 @@
   <li><b>Axis range from/to:</b> in percent; −100 % = fully left/forward, 0 % = center, +100 % = fully right/back. This lets you split an axis, e.g. left half = filter, right half = reverb.</li>
   <li><b>Min/Max:</b> value range at the target. ⇄ swaps both and so reverses the direction.</li>
   <li><b>Choose parameter (▾ next to the number):</b> lists the parameters of the device on this channel (section 9). Choosing one sets the CC number.</li>
-  <li><b>Learn:</b> sends this one CC repeatedly so that a synth or DAW reliably picks it up via MIDI learn. Switch to “Send: off” first. In Settings you can set a countdown (3 or 5 seconds).</li>
+  <li><b>Learn:</b> sends this one CC repeatedly so that a device or DAW reliably picks it up via MIDI learn. Switch to “Send: off” first. In Settings you can set a countdown (3 or 5 seconds).</li>
   <li><b>✎ Draw:</b> draw the response freely: set points, freehand, templates, snapping, mirror and flip. Shapes: straight, smooth or steps. “back to from/to” deletes the drawing.</li>
 </ul>
 
@@ -178,19 +178,19 @@
 <p>An axis can also work as a button and trigger any of these functions, e.g. a small stick as an on/off switch.</p>
 <h3>Several targets per button</h3>
 <p>Every button and every hat direction can trigger up to <b>4 targets</b> at once. <b>Target 1</b> can be any of the functions above. <b>+ Add target</b> adds up to three <b>MIDI targets</b>: Note (hold, toggle, short), CC (hold, toggle, steps) or Program change, each with its own channel, number and values. ✕ removes a target, <b>Learn</b> sends only that one target for MIDI learn. The tile shows “+1 target” etc. when more targets are set up.</p>
-<div class="tip"><b>Example: switching breaks with the coolie hat.</b> Two breaks play on the Deluge at the same time, their volumes are MIDI-learned to CC 102 and CC 103. Hat <b>Up</b>: target 1 = CC (hold) 102, pressed 127, “release” unchecked; + Add target = CC (hold) 103, pressed 0, “release” unchecked. Hat <b>Down</b> the other way round. Pushing up makes break A loud and break B quiet, pushing down does the opposite. With four breaks, each direction gets four targets: its own break at 127, the other three at 0.</div>
+<div class="tip"><b>Example: switching loops with the hat.</b> Two loops play at the same time, e.g. in a sampler or your DAW, and their volumes are MIDI-learned to CC 102 and CC 103. Hat <b>Up</b>: target 1 = CC (hold) 102, pressed 127, “release” unchecked; + Add target = CC (hold) 103, pressed 0, “release” unchecked. Hat <b>Down</b> the other way round. Pushing up makes loop A loud and loop B quiet, pushing down does the opposite. With four loops, each direction gets four targets: its own loop at 127, the other three at 0.</div>
 
 <h2 id="layers">8. Layers</h2>
 <p>Besides the <b>base layer</b>, every axis has up to 8 more layers with completely separate targets. A button set to “Switch axes” selects the layer while it is held (or switched on). Example: axis 1 normally sends CC 20, but CC 21 while button 1 is held. The top bar shows “Base layer” or “Layer n” for what is currently active. If a layer has no targets of its own, those of the base layer apply.</p>
 
 <h2 id="devices">9. Devices and CC names</h2>
-<p>MIDI-Buddy knows the CC mappings of more than 450 devices from many manufacturers (e.g. Elektron, Korg, Arturia, Novation, Moog, Roland, Synthstrom). Every CC then shows what it does on the device.</p>
+<p>MIDI-Buddy knows the CC mappings of more than 450 devices from many manufacturers (e.g. Korg, Roland, Arturia, Novation, Moog, Elektron). Every CC then shows what it does on the device.</p>
 <ol class="steps">
-  <li><b>Settings ▾ → Device (all channels):</b> first choose the manufacturer, then the device. Or type into the <i>Search …</i> field, e.g. “Digitakt”, and pick from the suggestions.</li>
-  <li><b>Device per channel ▾:</b> set a different device for individual MIDI channels, e.g. channel 1 = Deluge, channel 2 = Digitakt II. “same as all channels” uses the setting from step 1.</li>
+  <li><b>Settings ▾ → Device (all channels):</b> first choose the manufacturer, then the device. Or type the device name into the <i>Search …</i> field and pick from the suggestions.</li>
+  <li><b>Device per channel ▾:</b> set a different device for individual MIDI channels, e.g. channel 1 = your synthesizer, channel 2 = your drum machine. “same as all channels” uses the setting from step 1.</li>
   <li>The targets then show the parameter name next to the number, and ▾ lets you pick the parameter straight from the list.</li>
 </ol>
-<p>“Built-in lists” contains the Deluge MIDI Follow mapping and General MIDI. On some devices (e.g. Elektron) the meaning of a CC depends on the selected machine; this is marked “(machine-dependent)”.</p>
+<p>“Built-in lists” contains additional lists such as General MIDI. On some devices the meaning of a CC depends on the selected machine; this is marked “(machine-dependent)”.</p>
 <div class="box">The lists come from the open midi.guide collection. No guarantee: the mapping may differ depending on device firmware.</div>
 
 <h2 id="presets">10. Presets</h2>
@@ -218,7 +218,7 @@
 </table>
 
 <h2 id="feather">12. Feather functions</h2>
-<p>MIDI-Buddy can also work without any computer: a small chip (<b>Adafruit Feather RP2040 USB Host</b>) with its own firmware sits between controller and synthesizer, e.g. plugged straight into a Deluge. MIDI-Buddy transfers the presets to the chip, which then plays them on its own: with all blocks, layers, several targets per button and 128 presets that can be switched by button or program change.</p>
+<p>MIDI-Buddy can also work without any computer: a small chip (<b>Adafruit Feather RP2040 USB Host</b>) with its own firmware sits between your controller and a synthesizer, groovebox or other device with a USB host port. MIDI-Buddy transfers the presets to the chip, which then plays them on its own: with all blocks, layers, several targets per button and 128 presets that can be switched by button or program change.</p>
 <p>The Feather functions are <b>free</b> if you set up the chip yourself. Firmware and instructions are in the MIDI-Buddy GitHub repository (folder <code>firmware</code>). If you would rather get a ready-made chip or some help, send me a message on Instagram: <b>@schrecklichschoen</b>.</p>
 <h3>What you need</h3>
 <ul>
@@ -240,7 +240,7 @@
   <li>Connect the Feather to the computer via USB-C and the controller to the Feather's USB-A socket. Close other programs that use “Joystick MIDI”.</li>
   <li>Click <b>Connect to Feather</b> and allow MIDI/SysEx access. Firmware version, used slots and the detected controller appear.</li>
   <li>Under <b>Controller</b>, choose whose blocks are transferred, then click <b>Transfer all presets</b> or <b>This preset only</b>.</li>
-  <li>Unplug the Feather from the computer and plug it straight into your synthesizer, e.g. the Deluge's USB port. Done.</li>
+  <li>Unplug the Feather from the computer and plug it into your synthesizer's USB host port. Done.</li>
 </ol>
 <ul>
   <li><b>Start preset, Program change selects preset, channel:</b> saved on the Feather immediately. Program change 0–127 selects preset 1–128.</li>

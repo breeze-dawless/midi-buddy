@@ -6,7 +6,8 @@ Turns joysticks, gamepads and other USB controllers into a MIDI controller.
 - Up to 4 targets per axis and per button, curves you can draw, dead zones, layers, axis splitting.
 - 128 presets, CC names for 450+ synths and grooveboxes, English and German interface (Settings → Language).
 - Runs in Chrome/Edge (`web/MIDI-Buddy.html`) or as a desktop app for Windows and Mac that also works with DAWs.
-- Optional: an Adafruit Feather RP2040 USB Host plays the presets standalone, e.g. straight into a Synthstrom Deluge.
+- Works with synthesizers, grooveboxes and DAWs.
+- Optional: an Adafruit Feather RP2040 USB Host plays the presets standalone, without a computer, on any device with a USB host port.
 
 ## Repository
 
